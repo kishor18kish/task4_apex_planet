@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kishor Chandra Portfolio</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    /* NAVBAR */
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(15,23,42,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    nav a{
+      margin-left:25px;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO SECTION */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:120px 10%;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h3{
+      font-size:24px;
+      color:#94a3b8;
+    }
+
+    .hero-text h1{
+      font-size:30px;
+      margin:10px 0;
+    }
+
+    .hero-text h2{
+      font-size:35px;
+      color:#38bdf8;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 28px;
+      background:#38bdf8;
+      color:#0f172a;
+      border-radius:30px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(56,189,248,0.4);
+    }
+
+    .socials{
+      margin-top:25px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      border:2px solid #38bdf8;
+      border-radius:50%;
+      margin-right:12px;
+      transition:0.3s;
+      font-size:18px;
+    }
+
+    .socials a:hover{
+      background:#38bdf8;
+      color:#0f172a;
+      transform:scale(1.1);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:350px;
+      height:350px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid #38bdf8;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0px);}
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:60px;
+      color:#38bdf8;
+    }
+
+    /* ABOUT */
+    .about-content{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .about-content img{
+      width:300px;
+      border-radius:20px;
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text p{
+      line-height:1.8;
+      color:#cbd5e1;
+    }
+
+    /* SKILLS */
+    .skills-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .skill-card i{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    /* PROJECTS */
+    .projects-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .project-card{
+      background:#1e293b;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .project-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:20px;
+    }
+
+    .project-content h3{
+      margin-bottom:10px;
+    }
+
+    .project-content p{
+      color:#cbd5e1;
+      margin-bottom:15px;
+    }
+
+    /* CONTACT */
+    .contact-form{
+      max-width:700px;
+      margin:auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:10px;
+      background:#1e293b;
+      color:white;
+    }
+
+    .contact-form button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:#38bdf8;
+      color:#0f172a;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact-form button:hover{
+      transform:scale(1.03);
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#020617;
+      color:#94a3b8;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      .hero-text h2{
+        font-size:28px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero-image img{
+        width:250px;
+        height:250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">Kishor.</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <h3>Hello, It's Me</h3>
+      <h1>Kishor Chandra Gouda</h1>
+      <h2>Fullstack Developer</h2>
+
+      <p>
+        I am a passionate coder and creative developer who loves building
+        beautiful websites and applications. I enjoy programming,
+        mathematics, and learning new technologies.
+      </p>
+
+      <a href="#" class="btn">Download CV</a>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-06-18 at 12.22.28 AM.jpeg" alt="profile">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-content">
+      <img src="c:\Users\user\Downloads\WhatsApp Image 2026-06-21 at 1.11.32 PM.jpeg" alt="My image">
+
+      <div class="about-text">
+        <p>
+          I am currently pursuing BCA and love creating modern websites,
+          coding projects, and learning advanced technologies.
+          My favorite programming language is Python, and I also enjoy UI/UX
+          designing, frontend development , Fullstack Developer, Ethical HAcker and Cybersecurity expert.
+          <br><br>
+          I aim to become a great software developer.<br><br>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills-container">
+
+      <div class="skill-card">
+        <i class="fab fa-python"></i>
+        <h3>Python Developer</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fab fa-html5"></i>
+        <h3>HTML</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fab fa-css3-alt"></i>
+        <h3>CSS</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fab fa-js"></i>
+        <h3>JavaScript</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Fullstack Developer</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fas fa-user-secret"></i>
+        <h3>Ethical Hacking & Cybersecurity</h3>
+      </div>
+
+      <div class="skill-card">
+        <i class="fas fa-globe"></i>
+        <h3>Web Developer</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-container">
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="">
+
+        <div class="project-content">
+          <h3>Advanced Portfolio Website</h3>
+          <p>Modern responsive personal portfolio website design.</p>
+          <a href="#" class="btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="">
+
+        <div class="project-content">
+          <h3>Brute-force password cracker and estimator.</h3>
+          <p>In this project, it will calculate the total time taken by the hacker to crack the password and suggest the strongest password.</p>
+          <a href="#" class="btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="">
+
+        <div class="project-content">
+          <h3>Bank Management System</h3>
+          <p>A small software model regarding the bank having all the facilities given by the bank to the clients.</p>
+          <a href="#" class="btn">View Project</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-form">
+      <form id="form">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="email" placeholder="Your Email" required>
+
+        <textarea rows="6" placeholder="Your Message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Kishor Chandra Gouda | All Rights Reserved</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Typing Effect
+
+    const text = [
+      "Python Developer",
+      "Ethical Hacking & Cybersecurity",
+      "Frontend Developer",
+      "Fullstack Developer",
+      "Coder"
+    ];
+
+    let speed = 100;
+    let index = 0;
+    let charIndex = 0;
+
+    const typingText = document.querySelector(".hero-text h2");
+
+    function typeEffect() {
+
+      if(charIndex < text[index].length){
+
+        typingText.textContent += text[index].charAt(charIndex);
+
+        charIndex++;
+
+        setTimeout(typeEffect, speed);
+
+      }
+      else{
+        setTimeout(eraseEffect, 1000);
+      }
+    }
+
+    function eraseEffect(){
+
+      if(typingText.textContent.length > 0){
+
+        typingText.textContent =
+          typingText.textContent.slice(0,-1);
+
+        setTimeout(eraseEffect, 50);
+
+      }
+      else{
+
+        index++;
+
+        if(index >= text.length){
+          index = 0;
+        }
+
+        charIndex = 0;
+
+        setTimeout(typeEffect, 500);
+      }
+    }
+
+    typingText.textContent = "";
+    typeEffect();
+
+    // Contact Form
+
+    document.getElementById("form")
+    .addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      alert("Message Sent Successfully!");
+    });
+
+    // Scroll Animation
+
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+
+      sections.forEach(section => {
+
+        const top = window.scrollY;
+        const offset = section.offsetTop - 200;
+        const height = section.offsetHeight;
+
+        if(top >= offset && top < offset + height){
+          section.classList.add("show");
+        }
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
